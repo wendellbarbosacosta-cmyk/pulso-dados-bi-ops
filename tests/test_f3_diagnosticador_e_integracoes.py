@@ -105,6 +105,14 @@ assert.ok(ok.nome.startsWith("'="));
 assert.ok(ok.mensagem.startsWith("'+"));
 assert.strictEqual(ok.utm_source, "linkedin_ads");
 assert.strictEqual(ok.pipeline_potencial_brl, 9500);
+assert.strictEqual(ok.modo_envio, "webhook_ok");
+const sheetsNode = wf.nodes.find((n) => n.id === "node-sheets");
+assert.strictEqual(sheetsNode.parameters.columns.mappingMode, "defineBelow");
+assert.strictEqual(
+  Object.prototype.hasOwnProperty.call(sheetsNode.parameters.columns.value, "valido"),
+  false
+);
+assert.strictEqual(sheetsNode.parameters.columns.value.modo_envio, "={{ $json.modo_envio }}");
 const expectedRehash = crypto
   .createHash("sha256")
   .update(`server-secret:${clientHash}`)
@@ -241,3 +249,95 @@ Promise.resolve(lf.anonimizarContatoSha256("61900002233", "pulso-demo-local-salt
     assert out["clean"] == py_clean
     assert out["mask"] == py_mask
     assert out["hash"] == py_hash
+
+
+def test_lead_form_trata_http_200_ok_false_como_fallback() -> None:
+    if shutil.which("node") is None:
+        pytest.skip("Node.js não disponível")
+
+    node_code = r"""
+const fs = require("fs");
+const vm = require("vm");
+const assert = require("assert");
+
+async function runCase(jsonBody) {
+  const listeners = {};
+  const feedback = { className: "", textContent: "" };
+  const storage = new Map();
+  const form = {
+    nome: { value: "Renata Teste", focus() {} },
+    cargo: { value: "Head de Dados", focus() {} },
+    empresa: { value: "Vetor BI", focus() {} },
+    whatsapp: { value: "(61) 90000-6677", focus() {} },
+    trilha: { value: "Dashboard Executivo (Power BI / Looker + ETL)", focus() {} },
+    stack_atual: { value: "Banco SQL + Power BI / Looker", focus() {} },
+    mensagem: { value: "Teste", focus() {} },
+    consentimento_lgpd: { checked: true, focus() {} },
+    querySelector: () => ({ disabled: false }),
+    addEventListener(ev, fn) { listeners[ev] = fn; },
+    reset() {}
+  };
+  let domReady = null;
+  const win = {
+    PULSO_CONFIG: {
+      SITE_ENV: "production",
+      N8N_WEBHOOK_URL: "https://example.invalid/webhook"
+    },
+    localStorage: {
+      getItem: (k) => (storage.has(k) ? storage.get(k) : null),
+      setItem: (k, v) => storage.set(k, String(v))
+    },
+    fetch: async () => ({
+      ok: true,
+      headers: { get: () => "application/json" },
+      json: async () => jsonBody
+    }),
+    setTimeout,
+    clearTimeout
+  };
+  win.window = win;
+  const sandbox = {
+    window: win,
+    document: {
+      addEventListener(ev, fn) { if (ev === "DOMContentLoaded") domReady = fn; },
+      getElementById(id) {
+        if (id === "lead-form") return form;
+        if (id === "form-feedback") return feedback;
+        return null;
+      }
+    },
+    TextEncoder, Uint8Array, Uint32Array, DataView, Math, Date, Object, Array, Set, JSON,
+    String, Boolean, Error, Number, unescape, encodeURIComponent, console
+  };
+  vm.runInNewContext(fs.readFileSync("site/assets/js/lead_form.js", "utf8"), sandbox);
+  domReady();
+  await listeners.submit({ preventDefault() {} });
+  await new Promise((r) => setTimeout(r, 30));
+  return {
+    lead: win.PulsoLeadForm.getLeadsDemo()[0],
+    msg: feedback.textContent
+  };
+}
+
+(async () => {
+  const neg = await runCase({ ok: false, error: "SPREADSHEET_ID não configurado." });
+  assert.strictEqual(neg.lead.modo_envio, "fallback_local");
+  assert.ok(neg.msg.includes("modo demo"));
+
+  const pos = await runCase({ ok: true, lead_id: "PUL-123" });
+  assert.strictEqual(pos.lead.modo_envio, "webhook_ok");
+  assert.ok(pos.msg.includes("enviada para a equipe"));
+  console.log("OK");
+})().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
+"""
+    res = subprocess.run(
+        ["node", "-e", node_code],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert res.stdout.strip() == "OK"

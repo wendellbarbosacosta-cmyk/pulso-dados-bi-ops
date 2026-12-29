@@ -227,7 +227,26 @@
         body: JSON.stringify(payload),
         signal: controller ? controller.signal : undefined
       });
-      return Boolean(resposta && resposta.ok);
+      if (!resposta || !resposta.ok) {
+        return false;
+      }
+      const contentType =
+        resposta.headers && typeof resposta.headers.get === "function"
+          ? String(resposta.headers.get("content-type") || "").toLowerCase()
+          : "";
+      if (contentType.includes("application/json") || typeof resposta.json === "function") {
+        try {
+          const body = await resposta.json();
+          if (body && Object.prototype.hasOwnProperty.call(body, "ok")) {
+            return body.ok === true;
+          }
+        } catch (_parseErr) {
+          if (contentType.includes("application/json")) {
+            return false;
+          }
+        }
+      }
+      return true;
     } catch (_err) {
       return false;
     } finally {

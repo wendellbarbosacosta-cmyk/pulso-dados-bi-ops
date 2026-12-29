@@ -15,7 +15,7 @@ flowchart LR
     LP --> UTM["Tracker de UTMs e Eventos (dataLayer / GA4 / Meta Pixel)"]
     LP --> CTA_W["Botao WhatsApp (Contato Demo)"]
     MAT --> FORM["Formulario de Diagnostico LGPD"]
-    CTA_W --> DEMO["Fallback Modo Demo (localStorage)"]
+    CTA_W --> UTM
     FORM --> HOOK["Webhook Desacoplado (Google Sheets / n8n)"]
     FORM --> DEMO
     UTM --> DASH["Painel de Pipeline & Maturidade de Leads"]
@@ -39,7 +39,10 @@ flowchart TD
     PANEL --> CFG
     PANEL --> SYNDATA["site/assets/js/synthetic_data.js"]
     PANEL --> DASHJS["site/assets/js/dashboard.js"]
+    DASHJS --> SYNDATA
     MATJS --> LFRM
+    MATJS --> TRK
+    UI --> MATJS
     LFRM --> TRK
     LFRM --> CFG
     LFRM --> INT_GS["integrations/google_sheets_apps_script.gs"]
@@ -59,8 +62,7 @@ flowchart TD
     INT_N8N --> T3
     DASHJS --> T4["tests/test_f4_painel_e_capa.py"]
     CAPA --> T4
-    CI[".github/workflows/ci.yml"] --> T5["tests/test_f5_e2e_e_pages.py"]
-    PAGES[".github/workflows/pages.yml"] --> T5
+    PAGES[".github/workflows/pages.yml"] --> T5["tests/test_f5_e2e_e_pages.py"]
 ```
 
 ---
