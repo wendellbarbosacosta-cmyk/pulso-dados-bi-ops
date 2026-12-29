@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data: https:; style-src 'self'; script-src 'self'; connect-src 'self' https:; form-action 'self'; base-uri 'self'; object-src 'none'"
+  >
+  <title>Pulso Dados &amp; BI — Engenharia de Dados, Dashboards Executivos e Automação com IA</title>
+  <meta
+    name="description"
+    content="Estúdio fictício de Dados, BI, SQL, Python, n8n e IA com Diagnosticador de Maturidade em Dados, captação LGPD e painel de pipeline."
+  >
+  <meta property="og:title" content="Pulso Dados &amp; BI — Da planilha dispersa ao BI executivo">
+  <meta
+    property="og:description"
+    content="Avalie a maturidade analítica da sua operação, estime horas recuperadas e payback em segundos e conheça 3 pacotes de Dados &amp; BI."
+  >
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Pulso Dados & BI",
+    "description": "Estúdio fictício de portfólio 100% focado em Dados, BI, SQL, Python, Automação com n8n e Inteligência Artificial.",
+    "areaServed": "BR",
+    "serviceType": [
+      "Diagnóstico & Saneamento de Planilhas/SQL",
+      "Dashboard Executivo (Power BI / Looker + ETL)",
+      "Central de Dados, Alertas & IA Operacional"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#topo" aria-label="Pulso Dados &amp; BI — início">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span class="brand-text">
+          <strong>Pulso</strong>
+          <small>DADOS &amp; BI</small>
+        </span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-principal"
+        aria-label="Abrir menu de navegação"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="nav-principal" class="nav-principal" aria-label="Navegação principal">
+        <a href="#pacotes">Pacotes</a>
+        <a href="#diagnostico-maturidade">Diagnosticador</a>
+        <a href="#arquitetura">Arquitetura</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contato">Contato</a>
+        <a
+          class="btn btn-primary btn-sm"
+          href="https://wa.me/5561900000000?text=Ol%C3%A1%2C%20vim%20pela%20p%C3%A1gina%20da%20Pulso%20Dados%20%26%20BI%20e%20gostaria%20de%20conversar%20sobre%20um%20diagn%C3%B3stico%20de%20dados."
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cta="header_whatsapp"
+        >WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section id="topo" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Estúdio fictício · Portfólio Dados &amp; IA</span>
+          <h1>Da planilha dispersa ao BI executivo e automação com IA.</h1>
+          <p class="hero-lead">
+            Estruturamos pipelines em <strong>Python e SQL</strong>, dashboards no
+            <strong>Power BI e Looker Studio</strong> e alertas inteligentes com
+            <strong>n8n</strong>. Descubra seu score de maturidade e o payback estimado antes do
+            primeiro projeto.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#diagnostico-maturidade">Avaliar maturidade</a>
+            <a
+              class="btn btn-secondary btn-lg"
+              href="https://wa.me/5561900000000?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20diagn%C3%B3stico%20de%20BI%20e%20automa%C3%A7%C3%A3o%20com%20a%20Pulso%20Dados%20%26%20BI."
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta="hero_whatsapp"
+            >Falar no WhatsApp</a>
+          </div>
+          <p class="hero-note">
+            Score auditável em tempo real · Dados 100% sintéticos em conformidade LGPD
+          </p>
+        </div>
+
+        <div class="hero-media">
+          <img
+            src="assets/img/hero-pulso-dados.png"
+            alt="Estúdio minimalista de engenharia de dados com monitor ultrawide exibindo formas geométricas analíticas em azul petróleo e turquesa"
+            width="1152"
+            height="864"
+            loading="eager"
+          >
+          <div class="hero-badge" aria-label="Destaque do cenário padrão">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <div>
+              <strong>Score 45,0 / 100</strong>
+              <span>62% menos retrabalho · 3,6m payback</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="highlights" aria-label="Stack e garantias técnicas">
+      <div class="container highlights-grid">
+        <div class="highlight-item">
+          <strong>Python &amp; SQL</strong>
+          <span>ETL limpo e reprodutível</span>
+        </div>
+        <div class="highlight-item">
+          <strong>Power BI &amp; Looker</strong>
+          <span>Painéis claros para decisão</span>
+        </div>
+        <div class="highlight-item">
+          <strong>n8n &amp; IA Aplicada</strong>
+          <span>Alertas e triagem automática</span>
+        </div>
+        <div class="highlight-item">
+          <strong>Zero PII Bruto</strong>
+          <span>Máscara + SHA-256 + LGPD</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="pacotes" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Escopo modular</span>
+          <h2>Três pacotes para evoluir sua maturidade em dados</h2>
+          <p>
+            Cada trilha atende um estágio específico — do saneamento de planilhas até uma central
+            de dados com alertas e IA operacional.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="track-card">
+            <span class="track-tag">Estágio 01 · Base</span>
+            <h3>Diagnóstico &amp; Saneamento de Planilhas/SQL</h3>
+            <p>
+              Auditoria de duplicidades, padronização de chaves, limpeza de bases dispersas e
+              documentação de dicionário de dados pronto para BI.
+            </p>
+            <div class="track-price">
+              <small>Investimento de referência</small>
+              <strong>R$ 4.800</strong>
+            </div>
+            <ul class="track-list">
+              <li>Higienização e padronização SQL/Excel</li>
+              <li>Regras automáticas de qualidade</li>
+              <li>Recomendado para score abaixo de 40</li>
+            </ul>
+            <button
+              class="btn btn-outline btn-block"
+              type="button"
+              data-select-trilha="Diagnóstico &amp; Saneamento de Planilhas/SQL"
+            >Selecionar Saneamento →</button>
+          </article>
+
+          <article class="track-card track-card-featured">
+            <span class="track-tag">Estágio 02 · Mais procurado</span>
+            <h3>Dashboard Executivo (Power BI / Looker + ETL)</h3>
+            <p>
+              Pipeline automatizado unindo planilhas, ERP e SQL em um painel executivo confiável
+              com KPIs de receita, margem, SLA e conversão.
+            </p>
+            <div class="track-price">
+              <small>Investimento de referência</small>
+              <strong>R$ 9.500</strong>
+            </div>
+            <ul class="track-list">
+              <li>ETL agendado em Python ou SQL</li>
+              <li>Painel responsivo com filtros dinâmicos</li>
+              <li>Recomendado para score de 40 a 69</li>
+            </ul>
+            <button
+              class="btn btn-primary btn-block"
+              type="button"
+              data-select-trilha="Dashboard Executivo (Power BI / Looker + ETL)"
+            >Selecionar Dashboard BI →</button>
+          </article>
+
+          <article class="track-card">
+            <span class="track-tag">Estágio 03 · Escala</span>
+            <h3>Central de Dados, Alertas &amp; IA Operacional</h3>
+            <p>
+              Integração de múltiplas APIs, detecção de anomalias, resumos executivos assistidos
+              por IA e notificações com aprovação humana via n8n.
+            </p>
+            <div class="track-price">
+              <small>Investimento de referência</small>
+              <strong>R$ 18.000</strong>
+            </div>
+            <ul class="track-list">
+              <li>Fluxos n8n sem lock-in de credenciais</li>
+              <li>Alertas de SLA, churn e desvios</li>
+              <li>Recomendado para score a partir de 70</li>
+            </ul>
+            <button
+              class="btn btn-outline btn-block"
+              type="button"
+              data-select-trilha="Central de Dados, Alertas &amp; IA Operacional"
+            >Selecionar Central IA →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="diagnostico-maturidade" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Cálculo determinístico</span>
+          <h2>Diagnosticador de Maturidade em Dados</h2>
+          <p>
+            Avalie o estágio atual da sua equipe nos eixos de automação, qualidade e decisão para
+            estimar a economia de horas e o payback da trilha recomendada.
+          </p>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-form-card">
+            <div class="field-row">
+              <div class="field">
+                <label for="mat-fontes">Fontes de dados ativas (1–20)</label>
+                <input
+                  id="mat-fontes"
+                  type="number"
+                  min="1"
+                  max="20"
+                  step="1"
+                  value="5"
+                >
+              </div>
+              <div class="field">
+                <label for="mat-horas">Horas de relatórios / semana</label>
+                <input
+                  id="mat-horas"
+                  type="number"
+                  min="1"
+                  max="80"
+                  step="0.5"
+                  value="14"
+                >
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="mat-custo">Custo médio / hora do analista (R$)</label>
+              <input
+                id="mat-custo"
+                type="number"
+                min="30"
+                max="400"
+                step="1"
+                value="70"
+              >
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="mat-automacao">Nível de automação (1–5)</label>
+                <input
+                  id="mat-automacao"
+                  type="number"
+                  min="1"
+                  max="5"
+                  step="1"
+                  value="2"
+                >
+              </div>
+              <div class="field">
+                <label for="mat-qualidade">Qualidade dos dados (1–5)</label>
+                <input
+                  id="mat-qualidade"
+                  type="number"
+                  min="1"
+                  max="5"
+                  step="1"
+                  value="2"
+                >
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="mat-decisao">Uso de dados na decisão (1–5)</label>
+              <input
+                id="mat-decisao"
+                type="number"
+                min="1"
+                max="5"
+                step="1"
+                value="3"
+              >
+            </div>
+
+            <button
+              id="btn-avaliar-maturidade"
+              class="btn btn-primary btn-block btn-lg"
+              type="button"
+            >Calcular score de maturidade</button>
+            <p id="mat-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+          </div>
+
+          <aside
+            id="mat-resultado"
+            class="calc-result-card"
+            aria-label="Resultado do diagnosticador de maturidade"
+          >
+            <span class="result-kicker">Score de maturidade analítica</span>
+            <strong id="res-score" class="result-hero">45,0 / 100</strong>
+            <span id="res-estagio-label" class="result-badge">Em Estruturação (BI &amp; ETL)</span>
+
+            <dl class="result-dl">
+              <div>
+                <dt>Trilha recomendada</dt>
+                <dd id="res-trilha">Dashboard Executivo (Power BI / Looker + ETL)</dd>
+              </div>
+              <div>
+                <dt>Redução de retrabalho</dt>
+                <dd id="res-reducao">62,0%</dd>
+              </div>
+              <div>
+                <dt>Horas economizadas</dt>
+                <dd id="res-horas">37,6 h/mês</dd>
+              </div>
+              <div>
+                <dt>Economia mensal</dt>
+                <dd id="res-economia-mensal">R$ 2.630,91</dd>
+              </div>
+              <div>
+                <dt>Economia em 12 meses</dt>
+                <dd id="res-economia-anual">R$ 31.570,90</dd>
+              </div>
+              <div>
+                <dt>Payback estimado</dt>
+                <dd id="res-payback">3,6 meses</dd>
+              </div>
+            </dl>
+
+            <a
+              id="btn-levar-diagnostico"
+              class="btn btn-accent btn-block btn-lg"
+              href="#contato"
+            >Levar diagnóstico ao formulário</a>
+            <p class="result-footnote">
+              Pesos: 40% automação · 35% qualidade · 25% decisão. Base: 4,33 semanas/mês.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="arquitetura" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Pipeline ponta a ponta</span>
+          <h2>Arquitetura pensada para clareza, auditoria e autonomia</h2>
+          <p>
+            Todo projeto sai com repositório organizado, testes automatizados e zero dependência de
+            credenciais do prestador.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Fontes &amp; APIs</h3>
+            <p>
+              Planilhas Google Sheets/Excel, bancos SQL, CRMs e APIs REST mapeados com dicionário
+              de dados e validação de esquema.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>ETL Python / SQL</h3>
+            <p>
+              Limpeza determinística, deduplicação, sanitização de texto e regras de qualidade com
+              logs verificáveis.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Modelagem BI</h3>
+            <p>
+              Camada analítica orientada a KPIs executivos no Power BI, Looker Studio ou painéis
+              web leves e responsivos.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">04</span>
+            <h3>Alertas &amp; IA n8n</h3>
+            <p>
+              Notificações proativas de anomalias e resumos executivos com aprovação humana e
+              conformidade LGPD.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-alt">
+      <div class="container container-narrow">
+        <div class="section-head">
+          <span class="eyebrow">Perguntas técnicas</span>
+          <h2>Dúvidas frequentes sobre stack, segurança e entrega</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button
+              class="faq-trigger"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-panel-1"
+            >
+              <span>Como o score de maturidade em dados é calculado?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-panel-1" class="faq-panel" hidden>
+              <p>
+                Ponderamos automação (40%), qualidade dos dados (35%) e uso na decisão (25%) em
+                uma escala de 0 a 100. Abaixo de 40 recomendamos saneamento; de 40 a 69, Dashboard
+                Executivo + ETL; a partir de 70, Central de Dados com alertas e IA.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-trigger"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-panel-2"
+            >
+              <span>Quais fontes e ferramentas de BI são suportadas?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-panel-2" class="faq-panel" hidden>
+              <p>
+                Trabalhamos com Excel, Google Sheets, PostgreSQL, MySQL, BigQuery, APIs REST,
+                Power BI, Looker Studio e painéis web customizados, além de fluxos exportáveis em
+                n8n e Google Apps Script.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-trigger"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-panel-3"
+            >
+              <span>Como funciona a proteção de dados pessoais (LGPD)?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-panel-3" class="faq-panel" hidden>
+              <p>
+                Exigimos consentimento explícito, validamos o formato mascarado do WhatsApp no
+                cliente e no servidor, bloqueamos Formula Injection em planilhas e aplicamos hash
+                SHA-256 com suporte a rehash server-side via <code>PRIVACY_SALT</code>.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-trigger"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-panel-4"
+            >
+              <span>O cliente recebe o código e mantém suas próprias credenciais?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-panel-4" class="faq-panel" hidden>
+              <p>
+                Sim. Todas as credenciais, IDs de planilha e webhooks ficam em variáveis de
+                ambiente do cliente (<code>.env</code> / PropertiesService / n8n Env). Nada fica
+                preso à conta do autor.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="section">
+      <div class="container">
+        <div class="diag-grid">
+          <div class="diag-copy">
+            <span class="eyebrow">Solicitar avaliação técnica</span>
+            <h2>Envie seu contexto de dados para diagnóstico</h2>
+            <p>
+              Neste ambiente de demonstração, os envios ficam salvos localmente no navegador
+              (modo demo), prontos para conexão futura com Google Sheets ou n8n via HTTPS.
+            </p>
+            <div class="diag-points">
+              <div>
+                <strong>Recomendação objetiva</strong>
+                <span>Plano priorizado conforme seu score de maturidade e stack atual.</span>
+              </div>
+              <div>
+                <strong>Privacidade por padrão</strong>
+                <span>Zero telefone bruto exposto — apenas máscara e hash SHA-256.</span>
+              </div>
+            </div>
+          </div>
+
+          <form id="lead-form" class="lead-form-card" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="lead-nome">Nome completo</label>
+                <input
+                  id="lead-nome"
+                  name="nome"
+                  type="text"
+                  maxlength="100"
+                  autocomplete="name"
+                  placeholder="Ex.: Renata Camargo"
+                  required
+                >
+              </div>
+              <div class="field">
+                <label for="lead-cargo">Cargo</label>
+                <input
+                  id="lead-cargo"
+                  name="cargo"
+                  type="text"
+                  maxlength="80"
+                  placeholder="Ex.: Coordenadora de BI"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="lead-empresa">Empresa</label>
+                <input
+                  id="lead-empresa"
+                  name="empresa"
+                  type="text"
+                  maxlength="100"
+                  placeholder="Ex.: Vetor Analytics"
+                  required
+                >
+              </div>
+              <div class="field">
+                <label for="lead-whatsapp">WhatsApp com DDD</label>
+                <input
+                  id="lead-whatsapp"
+                  name="whatsapp"
+                  type="tel"
+                  maxlength="20"
+                  placeholder="(61) 90000-0000"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="lead-trilha">Pacote de interesse</label>
+                <select id="lead-trilha" name="trilha" required>
+                  <option value="">Selecione um pacote</option>
+                  <option value="Diagnóstico &amp; Saneamento de Planilhas/SQL">
+                    Diagnóstico &amp; Saneamento de Planilhas/SQL
+                  </option>
+                  <option value="Dashboard Executivo (Power BI / Looker + ETL)">
+                    Dashboard Executivo (Power BI / Looker + ETL)
+                  </option>
+                  <option value="Central de Dados, Alertas &amp; IA Operacional">
+                    Central de Dados, Alertas &amp; IA Operacional
+                  </option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lead-stack">Stack atual</label>
+                <select id="lead-stack" name="stack_atual" required>
+                  <option value="">Selecione sua stack</option>
+                  <option value="Excel / Google Sheets">Excel / Google Sheets</option>
+                  <option value="ERP + Planilhas">ERP + Planilhas</option>
+                  <option value="Banco SQL + Power BI / Looker">Banco SQL + Power BI / Looker</option>
+                  <option value="Múltiplas APIs / Data Warehouse">Múltiplas APIs / Data Warehouse</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="lead-mensagem">Desafio principal ou resumo do score</label>
+              <textarea
+                id="lead-mensagem"
+                name="mensagem"
+                rows="3"
+                maxlength="500"
+                placeholder="Conte rapidamente quais fontes ou relatórios consomem mais tempo hoje."
+              ></textarea>
+            </div>
+
+            <div class="checkbox-field">
+              <input
+                id="lead-lgpd"
+                name="consentimento_lgpd"
+                type="checkbox"
+                required
+              >
+              <label for="lead-lgpd">
+                Concordo com o tratamento dos dados exclusivamente para fins de demonstração e
+                retorno de diagnóstico técnico, nos termos da LGPD.
+              </label>
+            </div>
+
+            <button class="btn btn-primary btn-block btn-lg" type="submit">
+              Solicitar diagnóstico de dados
+            </button>
+            <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">Pulso Dados &amp; BI</strong>
+        <p>
+          Estúdio fictício para demonstração de portfólio em Dados, BI &amp; IA. Nenhum dado
+          pessoal ou empresa real é utilizado. WhatsApp exibido (<code>5561900000000</code>) é
+          estritamente ilustrativo.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="painel_conversao.html">Painel de Pipeline &amp; Maturidade →</a>
+        <a href="#diagnostico-maturidade">Voltar ao Diagnosticador</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>
+        Desenvolvido por Wendell Barbosa Costa · Tecnólogo em Ciência de Dados e Inteligência
+        Artificial (Instituto Infnet)
+      </span>
+    </div>
+  </footer>
+
+  <a
+    class="fab-whatsapp"
+    href="https://wa.me/5561900000000?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20BI%20ou%20automa%C3%A7%C3%A3o%20com%20a%20Pulso%20Dados%20%26%20BI."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Falar no WhatsApp de demonstração"
+    data-cta="fab_whatsapp"
+  >WA</a>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/ui.js"></script>
+</body>
+</html>
